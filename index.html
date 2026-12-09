@@ -1,0 +1,296 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="kn"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;K P H Kalwal Kirani Store&lt;/title&gt;
+&lt;style&gt;
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#1a2e1a;color:#f5f5dc}
+.container{max-width:1200px;margin:0 auto;padding:10px}
+.header{background:#2d4a2d;padding:15px;text-align:center}
+.header h1{font-size:1.5em}
+.header p{color:#c5d89a}
+.search-bar{padding:15px}
+.search-bar input{width:100%;padding:12px;border:none;border-radius:8px;background:#2d4a2d;color:#f5f5dc;font-size:16px}
+.search-bar input::placeholder{color:#8a9e6b}
+.categories{display:flex;flex-wrap:wrap;gap:8px;padding:10px 15px}
+.cat-btn{padding:8px 14px;border:none;border-radius:20px;background:#3a5a3a;color:#f5f5dc;cursor:pointer;font-size:13px}
+.cat-btn.active{background:#5a8a5a}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:15px}
+.product-card{background:#2d4a2d;border-radius:10px;padding:12px;text-align:center}
+.product-card h3{font-size:14px;margin:8px 0 4px}
+.product-card .en-name{font-size:12px;color:#c5d89a;margin-bottom:6px}
+.product-card select{width:100%;padding:6px;margin:6px 0;border-radius:6px;border:none;background:#3a5a3a;color:#f5f5dc;font-size:12px}
+.product-card .qty-row{display:flex;justify-content:center;align-items:center;gap:8px;margin:6px 0}
+.product-card .qty-row button{width:28px;height:28px;border-radius:50%;border:none;background:#5a8a5a;color:#f5f5dc;font-size:16px;cursor:pointer}
+.product-card .qty-row span{font-size:14px}
+.product-card .add-btn{width:100%;padding:8px;border:none;border-radius:6px;background:#5a8a5a;color:#f5f5dc;cursor:pointer;font-size:13px}
+.cart-section{background:#2d4a2d;padding:15px;margin:15px 0;border-radius:10px}
+.cart-section h2{margin-bottom:10px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #3a5a3a}
+.cart-item .item-name{font-size:14px}
+.cart-item .item-detail{font-size:11px;color:#c5d89a}
+.cart-item .item-actions{display:flex;gap:5px}
+.cart-item .item-actions button{width:24px;height:24px;border-radius:50%;border:none;background:#5a8a5a;color:#f5f5dc;cursor:pointer}
+.cart-item .item-total{color:#f5f5dc;min-width:80px;text-align:right}
+.customer-info{padding:10px 15px}
+.customer-info input{width:100%;padding:12px;border:none;border-radius:8px;background:#2d4a2d;color:#f5f5dc;font-size:16px;margin:10px 0}
+.whatsapp-btn{display:block;width:100%;padding:14px;border:none;border-radius:8px;background:#25D366;color:white;font-size:16px;cursor:pointer;text-align:center;margin:10px 0;text-decoration:none}
+.clear-btn{display:block;width:100%;padding:10px;border:none;border-radius:8px;background:#8b0000;color:white;font-size:14px;cursor:pointer;margin:10px 0}
+.cart-empty{text-align:center;padding:20px;color:#8a9e6b}
+.no-results{text-align:center;padding:40px;color:#8a9e6b}
+@media(max-width:600px){.products{grid-template-columns:repeat(2,1fr)}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="container"&gt;
+&lt;div class="header"&gt;
+&lt;h1&gt;K P H Kalyal Kirani Store&lt;/h1&gt;
+&lt;p&gt;Ranibennur, Karnataka | Phone: 919986151171&lt;/p&gt;
+&lt;p&gt;Grocery Order via WhatsApp&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="search-bar"&gt;
+&lt;input type="text" id="search" placeholder="Search products..." onkeyup="handleSearch()"&gt;
+&lt;/div&gt;
+&lt;div class="categories" id="categories"&gt;
+&lt;button class="cat-btn active" onclick="setCat('all',this)"&gt;All&lt;/button&gt;
+&lt;button class="cat-btn" onclick="setCat('pulse',this)"&gt;Pulses/Dals&lt;/button&gt;
+&lt;button class="cat-btn" onclick="setCat('grains',this)"&gt;Grains&lt;/button&gt;
+&lt;button class="cat-btn" onclick="setCat('flour',this)"&gt;Flour/Rava&lt;/button&gt;
+&lt;button class="cat-btn" onclick="setCat('spices',this)"&gt;Spices&lt;/button&gt;
+&lt;button class="cat-btn" onclick="setCat('oil',this)"&gt;Oil/Ghee&lt;/button&gt;
+&lt;button class="cat-btn" onclick="setCat('snacks',this)"&gt;Snacks/Sugar&lt;/button&gt;
+&lt;button class="cat-btn" onclick="setCat('cleaning',this)"&gt;Cleaning&lt;/button&gt;
+&lt;button class="cat-btn" onclick="setCat('personal',this)"&gt;Personal Care&lt;/button&gt;
+&lt;button class="cat-btn" onclick="setCat('pooja',this)"&gt;Pooja Items&lt;/button&gt;
+&lt;button class="cat-btn" onclick="setCat('dryfruits',this)"&gt;Dry Fruits&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="products" id="products"&gt;&lt;/div&gt;
+&lt;div class="cart-section"&gt;
+&lt;h2&gt;Cart&lt;/h2&gt;
+&lt;div id="cart-items"&gt;&lt;div class="cart-empty"&gt;Cart is empty&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="customer-info"&gt;
+&lt;input type="text" id="customer-name" placeholder="Your Name / ਆਪਣਾ ਨਾਮ"&gt;
+&lt;button class="whatsapp-btn" onclick="sendWhatsApp()"&gt;Send Order via WhatsApp&lt;/button&gt;
+&lt;button class="clear-btn" onclick="clearCart()"&gt;Clear Cart&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const products=[
+{name:"Horse Gram",kn:"ਕਾਲੀ ਮੀਂਹ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Cowpea",kn:"ਹੋਰਟੀ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Green Gram",kn:"ਮੁੰਗ/ਪਾਸਰੀ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Chana",kn:"ਚਣਾ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Moth Bean",kn:"ਮੋਠ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Guralu",kn:"ਗੂਰਾਲੂ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Chana Dal",kn:"ਚਣੇ ਦੀ ਦਾਲ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Urad Dal",kn:"ਉੱਡ ਦਾਲ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Cowpea Dal",kn:"ਹੋਰਟੀ ਦਾਲ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Moong Dal",kn:"ਮੁੰਗ ਦਾਲ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Toor Dal",kn:"ਤੁਰ ਦਾਲ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Paper Dal",kn:"ਪੇਪਰ ਦਾਲ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Rajma",kn:"ਰਾਜਮਾ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"White Chickpea",kn:"ਸਫ਼ੈਦ ਚਣਾ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Masoor Dal",kn:"ਮਸੂਰ ਦਾਲ",cat:"pulse",units:["250g","500g","1kg"],def:"500g"},
+{name:"Rice",kn:"ਚੌਲ",cat:"grains",units:["1kg","2kg","5kg"],def:"1kg"},
+{name:"Jowar",kn:"ਜੌਂਗ",cat:"grains",units:["1kg","2kg","5kg"],def:"1kg"},
+{name:"Bajra",kn:"ਬਾਜਰਾ",cat:"grains",units:["1kg","2kg","5kg"],def:"1kg"},
+{name:"Ragi",kn:"ਰਾਗੀ",cat:"grains",units:["1kg","2kg","5kg"],def:"1kg"},
+{name:"Wheat",kn:"ਗੋਧੂਮ",cat:"grains",units:["1kg","2kg","5kg"],def:"1kg"},
+{name:"Rava",kn:"ਰਵਾ",cat:"flour",units:["250g","500g","1kg"],def:"500g"},
+{name:"Thin Poha",kn:"ਤਨਾ ਖੋਜਾ",cat:"flour",units:["250g","500g","1kg"],def:"500g"},
+{name:"Thick Poha",kn:"ਮੋਟਾ ਖੋਜਾ",cat:"flour",units:["250g","500g","1kg"],def:"500g"},
+{name:"Maida",kn:"ਮਾਈਦਾ",cat:"flour",units:["500g","1kg","2kg"],def:"1kg"},
+{name:"Wheat Flour",kn:"ਗੋਧੂਮ ਆਟਾ",cat:"flour",units:["1kg","2kg","5kg"],def:"1kg"},
+{name:"Ragi Flour",kn:"ਰਾਗੀ ਆਟਾ",cat:"flour",units:["500g","1kg","2kg"],def:"1kg"},
+{name:"Besan",kn:"ਬੇਸਣ",cat:"flour",units:["250g","500g","1kg"],def:"500g"},
+{name:"Idli Rava",kn:"ਇਡਲੀ ਰਵਾ",cat:"flour",units:["250g","500g","1kg"],def:"500g"},
+{name:"Vermicelli",kn:"ਸੇਵਾਈ",cat:"flour",units:["200g","500g"],def:"200g"},
+{name:"Roasted Gram",kn:"ਭੁੰਨੇ ਚਣਾ",cat:"spices",units:["100g","250g","500g"],def:"250g"},
+{name:"Peanuts",kn:"ਮੁੰਗਫਲੀ",cat:"spices",units:["100g","250g","500g"],def:"250g"},
+{name:"Coriander",kn:"ਧਾਨੀ",cat:"spices",units:["50g","100g","200g"],def:"100g"},
+{name:"Cumin",kn:"ਜੀਰਾ",cat:"spices",units:["50g","100g","200g"],def:"100g"},
+{name:"Turmeric",kn:"ਹਲਦੀ",cat:"spices",units:["50g","100g","200g"],def:"100g"},
+{name:"Mustard",kn:"ਰਾਈ",cat:"spices",units:["50g","100g","200g"],def:"100g"},
+{name:"Areca Nut",kn:"ਪਾਨਕ",cat:"spices",units:["100g","250g"],def:"100g"},
+{name:"Chilli Powder",kn:"ਲਾਲ ਮਿਰਚ",cat:"spices",units:["100g","200g","500g"],def:"200g"},
+{name:"Garam Masala",kn:"ਗਰਮ ਮਸਾਲਾ",cat:"spices",units:["50g","100g","200g"],def:"100g"},
+{name:"Chicken Masala",kn:"ਚਿਕਨ ਮਸਾਲਾ",cat:"spices",units:["50g","100g","200g"],def:"100g"},
+{name:"Mutton Masala",kn:"ਮਟਨ ਮਸਾਲਾ",cat:"spices",units:["50g","100g","200g"],def:"100g"},
+{name:"Sambar Masala",kn:"ਸੰਭਰ ਮਸਾਲਾ",cat:"spices",units:["50g","100g","200g"],def:"100g"},
+{name:"Pepper",kn:"ਮਿਰਚ",cat:"spices",units:["50g","100g","200g"],def:"100g"},
+{name:"Cloves",kn:"ਲੌਂਗ",cat:"spices",units:["50g","100g"],def:"50g"},
+{name:"Cardamom",kn:"ਇਲਾਇਚੀ",cat:"spices",units:["50g","100g"],def:"50g"},
+{name:"Fenugreek",kn:"ਮਿਥੀ",cat:"spices",units:["50g","100g","200g"],def:"100g"},
+{name:"Sunflower Oil",kn:"ਸੂਰਜਮੁਖੀ ਤੇਲ",cat:"oil",units:["1L","5L","15L"],def:"1L"},
+{name:"Groundnut Oil",kn:"ਮੁੰਗਫਲੀ ਤੇਲ",cat:"oil",units:["1L","5L","15L"],def:"1L"},
+{name:"Ghee",kn:"ਘਿਓ",cat:"oil",units:["200ml","500ml","1L"],def:"500ml"},
+{name:"Dry Coconut",kn:"ਸੁੱਕਾ ਨਾਰੀਅਲ",cat:"dryfruits",units:["Piece","Half","Whole"],def:"Piece"},
+{name:"Cashew",kn:"ਕਜ਼ੂ",cat:"dryfruits",units:["100g","250g","500g"],def:"100g"},
+{name:"Almonds",kn:"ਬਾਦਾਮ",cat:"dryfruits",units:["100g","250g","500g"],def:"100g"},
+{name:"Raisins",kn:"ਕਿਸਮਿਸ",cat:"dryfruits",units:["100g","250g"],def:"100g"},
+{name:"Sugar",kn:"ਚੀਨੀ",cat:"snacks",units:["500g","1kg","5kg"],def:"1kg"},
+{name:"Jaggery",kn:"ਗੋਡੰਬਰਾ",cat:"snacks",units:["250g","500g","1kg"],def:"500g"},
+{name:"Salt",kn:"ਨਮਕ",cat:"snacks",units:["500g","1kg","5kg"],def:"1kg"},
+{name:"Tamarind",kn:"ਚਿੱਚੜ",cat:"snacks",units:["100g","250g"],def:"100g"},
+{name:"Biscuits",kn:"ਬਿਸਕੁਟ",cat:"snacks",units:["Piece","Pack"],def:"Piece"},
+{name:"Chips",kn:"ਚਿਪਸ",cat:"snacks",units:["Piece","Pack"],def:"Piece"},
+{name:"Papad",kn:"ਪਪਡ",cat:"snacks",units:["Piece","Pack"],def:"Piece"},
+{name:"Rin",kn:"ਰਿੰ",cat:"cleaning",units:["250ml","500ml","1L"],def:"500ml"},
+{name:"Wheel",kn:"ਵੀਲ",cat:"cleaning",units:["250ml","500ml","1L"],def:"500ml"},
+{name:"Surf Excel",kn:"ਸਰਫ਼ ਐਕਸਲ",cat:"cleaning",units:["200g","500g","1kg"],def:"500g"},
+{name:"Detergent Powder",kn:"ਡਿਟਰਜੈਂਟ",cat:"cleaning",units:["500g","1kg","5kg"],def:"1kg"},
+{name:"Cleaning Supplies",kn:"ਸਫ਼ਾਈ",cat:"cleaning",units:["Piece","Pack"],def:"Piece"},
+{name:"Santoor",kn:"ਸੰਤੋਰ",cat:"personal",units:["3pcs","6pcs","12pcs"],def:"6pcs"},
+{name:"Lifebuoy",kn:"ਲਾਈਫਬੁਓ",cat:"personal",units:["75g","125g","200g"],def:"125g"},
+{name:"Toothpaste",kn:"ਦੰਤ ਮੰਜਨ",cat:"personal",units:["50g","100g","200g"],def:"100g"},
+{name:"Soap",kn:"ਸਾਬਣ",cat:"personal",units:["Piece","Pack"],def:"Piece"},
+{name:"Shampoo",kn:"ਸ਼ੈਂਪੂ",cat:"personal",units:["100ml","200ml","400ml"],def:"200ml"},
+{name:"Incense",kn:"ਦੁਪੱਤੀ",cat:"pooja",units:["Piece","Pack"],def:"Piece"},
+{name:"Camphor",kn:"ਕਪੂਰ",cat:"pooja",units:["5g","10g","20g"],def:"10g"},
+{name:"Kumkum",kn:"ਕੁਮਕੁਮ",cat:"pooja",units:["Piece","Pack"],def:"Piece"},
+{name:"Cotton Wicks",kn:"ਬਤੀ",cat:"pooja",units:["10pcs","50pcs","100pcs"],def:"50pcs"}
+];
+
+let cart=JSON.parse(localStorage.getItem('kiraniCart')||'{}');
+let activeCat='all';
+let searchTxt='';
+
+function setCat(c,el){
+activeCat=c;
+document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+el.classList.add('active');
+renderProducts();
+}
+
+function handleSearch(){
+searchTxt=document.getElementById('search').value;
+renderProducts();
+}
+
+function getWeightInGrams(unit){
+if(unit==='Piece'||unit==='Half'||unit==='Whole')return 0;
+const m=unit.match(/(\d+)/);
+if(!m)return 0;
+const n=parseInt(m[1]);
+if(unit.includes('kg'))return n*1000;
+if(unit.includes('L'))return n*1000;
+if(unit.includes('ml'))return n;
+return n;
+}
+
+function renderProducts(){
+const c=document.getElementById('products');
+let h='',found=false;
+products.forEach((p,i)=>{
+const mc=activeCat==='all'||p.cat===activeCat;
+const ms=!searchTxt||p.name.toLowerCase().includes(searchTxt.toLowerCase())||p.kn.includes(searchTxt);
+if(!mc||!ms)return;
+found=true;
+const cs=p.units.map(u=>u===p.def?`'${u}' selected`: `\'${u}\'`).join('\n');
+const cq=cart[i]?cart[i].qty:1;
+const cu=cart[i]?cart[i].unit:p.def;
+h+=`&lt;div class="product-card"&gt;
+&lt;h3&gt;${p.kn}&lt;/h3&gt;
+&lt;p class="en-name"&gt;${p.name}&lt;/p&gt;
+&lt;select id="u${i}" onchange="if(cart[${i}])cart[${i}].unit=this.value"&gt;
+${p.units.map(u=&gt;u===cu?'&lt;option selected&gt;'+u+'&lt;/option&gt;':'&lt;option&gt;'+u+'&lt;/option&gt;').join('')}
+&lt;/select&gt;
+&lt;div class="qty-row"&gt;
+&lt;button onclick="chgQty(${i},-1)"&gt;-&lt;/button&gt;
+&lt;span id="q${i}"&gt;${cq}&lt;/span&gt;
+&lt;button onclick="chgQty(${i},1)"&gt;+&lt;/button&gt;
+&lt;/div&gt;
+&lt;button class="add-btn" onclick="addToCart(${i})"&gt;Add to Cart&lt;/button&gt;
+&lt;/div&gt;`;
+});
+if(!found)h='&lt;div class="no-results"&gt;No products found&lt;/div&gt;';
+c.innerHTML=h;
+}
+
+function chgQty(i,d){
+const e=document.getElementById('q'+i);
+let q=parseInt(e.textContent)+d;
+if(q&lt;1)q=1;
+if(q&gt;99)q=99;
+e.textContent=q;
+}
+
+function addToCart(i){
+const qty=parseInt(document.getElementById('q'+i).textContent);
+const unit=document.getElementById('u'+i).value;
+const p=products[i];
+const w=getWeightInGrams(unit);
+cart[i]={name:p.name,kn:p.kn,qty,unit,weight:unit==='Piece'||unit==='Half'||unit==='Whole'?0:qty*(w||1)};
+saveCart();
+renderCart();
+}
+
+function saveCart(){localStorage.setItem('kiraniCart',JSON.stringify(cart))}
+
+function renderCart(){
+const c=document.getElementById('cart-items');
+const keys=Object.keys(cart);
+if(keys.length===0){c.innerHTML='&lt;div class="cart-empty"&gt;Cart is empty / ਟੋਕਰਾ ਖਾਲੀ ਹੈ&lt;/div&gt;';return}
+let h='';
+keys.forEach(k=&gt;{
+const item=cart[k];
+const wDisp=item.weight&gt;0?(item.weight&lt;1000?item.weight+'g':(item.weight/1000).toFixed(1)+'kg'):(item.qty+' '+item.unit);
+h+=`&lt;div class="cart-item"&gt;
+&lt;div class="item-info"&gt;
+&lt;div class="item-name"&gt;${item.kn}&lt;/div&gt;
+&lt;div class="item-detail"&gt;${item.name} | ${item.qty}x ${item.unit} | ${wDisp}&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="item-actions"&gt;
+&lt;button onclick="updQty(${k},-1)"&gt;-&lt;/button&gt;
+&lt;span&gt;${item.qty}&lt;/span&gt;
+&lt;button onclick="updQty(${k},1)"&gt;+&lt;/button&gt;
+&lt;button onclick="rmItem(${k})"&gt;X&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;`;
+});
+c.innerHTML=h;
+}
+
+function updQty(k,d){
+const item=cart[k];
+let q=item.qty+d;
+if(q&lt;1){rmItem(k);return}
+item.qty=q;
+item.weight=item.weight?item.qty*(item.weight/item.qty):0;
+saveCart();renderCart();renderProducts();
+}
+
+function rmItem(k){
+delete cart[k];
+saveCart();renderCart();renderProducts();
+}
+
+function clearCart(){
+cart={};
+saveCart();
+renderCart();
+renderProducts();
+}
+
+function sendWhatsApp(){
+const nm=document.getElementById('customer-name').value.trim();
+if(!nm){alert('Please enter your name / ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਨਾਮ ਦਰਜ ਕਰੋ');return}
+const keys=Object.keys(cart);
+if(keys.length===0){alert('Cart is empty / ਟੋਕਰਾ ਖਾਲੀ ਹੈ');return}
+let msg=`*New Order from ${nm}*%0A%0A`;
+keys.forEach(k=&gt;{
+const i=cart[k];
+const wDisp=i.weight&gt;0?(i.weight&lt;1000?i.weight+'g':(i.weight/1000).toFixed(1)+'kg'):(i.qty+' '+i.unit);
+msg+=`${i.kn} (${i.name})%0AQty: ${i.qty} x ${i.unit} | Total: ${wDisp}%0A%0A`;
+});
+msg+='Thank you! / ਧੰਨਵਾਦ!';
+window.open('https://wa.me/919986151171?text='+msg,'_blank');
+}
+
+document.addEventListener('DOMContentLoaded',()=>{renderProducts();renderCart()});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
